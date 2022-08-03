@@ -37,3 +37,63 @@ Right-click the [root] directory under the main partition (usually the biggest p
 Pick a location to save the CSV file to, and let it run. 
 
 Once that is completed, run [this python script](https://github.com/drewwbikk/SEC480/blob/main/ingest_files.py) to ingest the file paths. 
+
+## Ubuntu Server
+
+> 💡 This process will be the same for other Unix-based operating systems.
+
+Follow the steps outlined [here](https://github.com/drewwbikk/SEC480/wiki/ISOs#ubuntu-server) to download and create an Ubuntu Server 22.04 LTSR iso. 
+
+Then, a VM must be created so Ubuntu can be installed to a virtual hard disk (vmdk file).
+
+Here are the steps for VirtualBox:
+
+Create a new Virtual Machine, input the name, and select the OS Type and Version. 
+
+![UbuntuVMCreation](https://user-images.githubusercontent.com/70914096/182495400-699174d8-9555-47d1-a398-02d292a7fe8b.png)
+
+Make sure Create a virtual hard disk now is selected. Click Create and it will open the prompt to create the virtual disk. Ensure VMDK is selected.
+
+![UbuntuVMCreation2](https://user-images.githubusercontent.com/70914096/182495495-39591663-0916-4981-b4da-431848f8926e.png)
+
+Once then VM is created, attach the Ubuntu Server ISO you created earlier in the Settings of the VM -> Storage. Attach the ISO to the DVD drive. 
+
+![UbuntuVMCreation3](https://user-images.githubusercontent.com/70914096/182495576-47d564bf-9ef3-46b9-984c-f4ec40ef10f1.png)
+
+Start the VM and install Ubuntu Server by following the prompts. When the OS is finished installing, restart and login.
+
+While the OS is installing, download [this bash script](https://github.com/drewwbikk/SEC480/blob/main/test_files.bash). You'll need to run this script on the VM. There are a couple of ways to get the file on the VM. For this project, attaching a USB drive to the VM will work great. Follow the steps below.
+
+Attach the USB device that has the script on it in VirtualBox. Use the screenshots below for reference:
+
+![VMUSBMounting1](https://user-images.githubusercontent.com/70914096/182496062-c6901461-92ca-4f91-8a76-531337228c24.png)
+
+![VMUSBMounting2](https://user-images.githubusercontent.com/70914096/182496094-7506f675-cfdd-493b-a2f2-fa9547c7a93b.png)
+
+Run the following commands as the root user to mount the USB drive to `/media/usb`:
+
+```
+mkdir /media/usb
+mount /dev/sdb1 /media/usb
+```
+
+Enter the directory and run the script.
+
+```
+bash test_files.bash
+```
+
+The script will output a file named `file_list.csv` to the home directory of the user. Copy that file to the USB drive.
+
+```
+cp <home_directory>/file_list.csv /media/usb/
+```
+
+Then, unmount the device from the OS and shutdown the VM.
+
+```
+umount /media/usb
+shutdown now
+```
+
+Finally, run [this python script](https://github.com/drewwbikk/SEC480/blob/main/ingest_files.py) to ingest the file paths. 
