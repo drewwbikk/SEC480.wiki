@@ -21,3 +21,11 @@ Navigate to Ubuntu's [Desktop Download](https://ubuntu.com/download/desktop) pag
 This will download an ISO file for Ubuntu 22.04 Desktop LTS.
 
 ![Ubuntu ISO](https://user-images.githubusercontent.com/70914096/177428060-e343e191-d1c5-4eb6-8786-a1ab9a880505.png)
+
+## Ubuntu Server
+
+Navigate to Ubuntu's [Server Download](https://ubuntu.com/download/server) page and download Ubuntu 20.04 LTS.
+
+This will download an ISO file for Ubuntu 22.04 Server LTS.
+
+![Ubuntu Server ISO](https://user-images.githubusercontent.com/70914096/182496866-92104a81-5559-4361-9991-379944b01aa2.png)
