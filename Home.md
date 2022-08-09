@@ -1,10 +1,6 @@
-## Contents
+## Walkthrough: From Installer ISO to Ingested Files
 
 Instructions to download ISOs from OS Vendors are located [here](ISOs).
-
-A detailed explanation of each script can be found [here](code-walkthrough).
-
-## Walkthrough: From Installer ISO to Ingested Files
 
 Instructions for Windows is located [here](Walkthroughs#windows).
 
@@ -13,6 +9,8 @@ Instructions for Unix/Linux is located [here](Walkthroughs#unix).
 ## How to Use The Scripts
 
 There are two ways to use this program, either through the interactive menu, or by running the python scripts individually. This wiki will describe how to utilize the scripts individually, as the script with the interactive menu contains instructions as it's being used.
+
+A detailed explanation of each script can be found [here](code-walkthrough).
 
 The interactive menu can be called through the binary_location script:
 
