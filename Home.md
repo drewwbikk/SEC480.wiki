@@ -2,15 +2,13 @@
 
 Instructions to download ISOs from OS Vendors are located [here](ISOs).
 
-Instructions to create a VM, install the OS, and get a csv of filepaths of executable files are located [here](VMDKs).
-
-A walkthrough of each script can be found [here](code-walkthrough).
+A detailed explanation of each script can be found [here](code-walkthrough).
 
 ## Walkthrough: From Installer ISO to Ingested Files
 
-Instructions for Windows is located [here]().
+Instructions for Windows is located [here](Walkthroughs#windows).
 
-Instructions for Unix/Linux is located [here]().
+Instructions for Unix/Linux is located [here](Walkthroughs#unix).
 
 ## How to Use The Scripts
 
@@ -42,11 +40,11 @@ This script should be run after following steps outlined [here]() to get a CSV o
 py .\ingest_files.py "windows10" "file_list.csv" "windows"
 ```
 
-Follow the walkthroughs linked at the top of this page for Windows and Linux to obtain CSV files to use with this script.
+Follow the walkthroughs for [Windows](Walkthroughs#windows) and [Linux](Walkthroughs#unix) to obtain CSV files to use with this script.
 
 ### new_iso.py
 
-This script should be run if you want to enumerate file paths in a disk image (ISO) file. While this script technically works with Unix-based OS types, this is not the primary purpose, since this script does not specifically filter for executables for this OS type. The process outlined [here]() is the preferred process for Unix-based OS types.
+This script should be run if you want to enumerate file paths in a disk image (ISO) file. While this script technically works with Unix-based OS types, this is not the primary purpose, since this script does not specifically filter for executables for this OS type. The process outlined [here](Walkthroughs#unix) is the preferred process for Unix-based OS types.
 
 This script takes three parameters: the file path of the image file, the name of the OS (including versioning), and the type of OS (windows or unix). An example of how to call the script is below:
 
@@ -69,4 +67,4 @@ This script should only be run inside a live Unix/Linux-based OS to generate a l
 bash ./test_files.bash
 ```
 
-Related instructions on how to prepare an OS for this script can be found [here]().
+Related instructions on how to prepare an OS for this script can be found [here](Walkthroughs#unix).
