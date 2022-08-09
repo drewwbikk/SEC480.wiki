@@ -1,10 +1,14 @@
 ## binary_search.py
 
+[Link to script](https://github.com/drewwbikk/SEC480/blob/main/binary_search.py)
+
 This script is a centralized way to access the related scripts of the program. Through a CLI menu, an option is taken in via user input, and functions from the related scripts are called to perform actions like ingesting files, searching the database, and enumerating a new disk image.
 
 ## ingest_files.py
 
-This script is what takes a list of filepaths in CSV format (process outlined [here](VMDKs), and inputs it into the SQL database. 
+[Link to script](https://github.com/drewwbikk/SEC480/blob/main/ingest_files.py)
+
+This script is what takes a list of filepaths in CSV format (process outlined [here](Walkthroughs), and inputs it into the SQL database. 
 
 This script starts by establishing a connection to the database and opening the CSV file. Then, the script parses the CSV file differently, depending on if the filesystem is a Windows-type, or a Unix/Linux-type. Regardless, it parses the CSV into a `data` variable by comma-separated columns. 
 
@@ -30,7 +34,7 @@ If the OS type is something other than Windows, like Linux or Unix, a CSV entry 
 
 Since the CSV items are already separated by columns, the script parses through the last item, `"/usr/bin/bash"` in this example.
 
-The script does not need to evaluate whether the file is an executable, since this was done live in the OS, using the [test_files.bash](code-walkthrough#test_files.bash) script.
+The script does not need to evaluate whether the file is an executable, since this was done live in the OS, using the [test_files.bash](code-walkthrough#test_filesbash) script.
 
 The script only needs to remove the double quotes to get the file path.
 
@@ -40,9 +44,13 @@ The SQL statement, `INSERT INTO file_paths (file_name, os_name, file_path) VALUE
 
 ## new_iso.py
 
+[Link to script](https://github.com/drewwbikk/SEC480/blob/main/new_iso.py)
+
 This script is essentially a wrapper script that calls a PowerShell script, `new_iso.ps1`. This script then takes the output TXT file from PowerShell and inserts the data into the database using the same process as `ingest_files.py`.
 
 ## new_iso.ps1
+
+[Link to script](https://github.com/drewwbikk/SEC480/blob/main/new_iso.ps1)
 
 This script mounts an ISO file, enumerates the file system, and returns a TXT file with a list of file paths.
 
@@ -54,6 +62,8 @@ For Unix/Linux-type OS, the script does not filter the files. The bash script sh
 
 ## search.py
 
+[Link to script](https://github.com/drewwbikk/SEC480/blob/main/search.py)
+
 This script searches the database for a file name and OS name, and returns the resulting path.
 
 First, a connection to the database is established. Then, the following SQL statement is prepared: `SELECT * FROM file_paths WHERE file_name LIKE ? AND os_name LIKE ?;`. This SQL statement returns all rows from the file_paths table where the file_name is like a passed value, and the OS name is like a passed value. 
@@ -63,6 +73,8 @@ Those values are passed through from the parameters of the function/script. The 
 The SQL statement is then executed, and for each result, the OS name and file path are printed to the user. 
 
 ## new_db.py
+
+[Link to script](https://github.com/drewwbikk/SEC480/blob/main/new_db.py)
 
 This script creates a new database and table, and should be run the first time this program is being used. 
 
@@ -81,7 +93,9 @@ Broken down, this states to create the table `file_paths` if it doesn't already 
 
 ## test_files.bash
 
-This script is to be run on a live Unix/Linux-type OS to generate a list of executables and their file paths. Instructions to run this script can be found [here]().
+[Link to script](https://github.com/drewwbikk/SEC480/blob/main/test_files.bash)
+
+This script is to be run on a live Unix/Linux-type OS to generate a list of executables and their file paths. Instructions to run this script can be found [here](Walkthroughs#unix).
 
 The script starts by defining the output CSV path, and the Mime-Type to look for when enumerating the file paths. 
 
