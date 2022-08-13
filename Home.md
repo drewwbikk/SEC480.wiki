@@ -12,6 +12,8 @@ There are two ways to use this program, either through the interactive menu, or 
 
 A detailed explanation of each script can be found [here](code-walkthrough).
 
+### binary_location.py
+
 The interactive menu takes no parameters when called, and can be called through the binary_location script as shown below:
 
 ```
