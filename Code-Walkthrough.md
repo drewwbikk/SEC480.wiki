@@ -1,4 +1,4 @@
-## binary_search.py
+## binary_location.py
 
 [Link to script](https://github.com/drewwbikk/SEC480/blob/main/binary_search.py)
 
